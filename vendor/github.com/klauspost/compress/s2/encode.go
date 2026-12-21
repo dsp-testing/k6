@@ -26,6 +26,8 @@ import (
 //
 // If you need to encode larger amounts of data, consider using
 // the streaming interface which gives all of these features.
+//
+// Deprecated: S2 is superseded by github.com/minio/minlz.
 func Encode(dst, src []byte) []byte {
 	if n := MaxEncodedLen(len(src)); n < 0 {
 		panic(ErrTooLarge)
@@ -114,11 +116,15 @@ func EstimateBlockSize(src []byte) (d int) {
 //
 // If you need to encode larger amounts of data, consider using
 // the streaming interface which gives all of these features.
+//
+// Deprecated: S2 is superseded by github.com/minio/minlz.
 func EncodeBetter(dst, src []byte) []byte {
 	if n := MaxEncodedLen(len(src)); n < 0 {
 		panic(ErrTooLarge)
-	} else if len(dst) < n {
+	} else if cap(dst) < n {
 		dst = make([]byte, n)
+	} else {
+		dst = dst[:n]
 	}
 
 	// The block starts with the varint-encoded length of the decompressed bytes.
@@ -156,11 +162,15 @@ func EncodeBetter(dst, src []byte) []byte {
 //
 // If you need to encode larger amounts of data, consider using
 // the streaming interface which gives all of these features.
+//
+// Deprecated: S2 is superseded by github.com/minio/minlz.
 func EncodeBest(dst, src []byte) []byte {
 	if n := MaxEncodedLen(len(src)); n < 0 {
 		panic(ErrTooLarge)
-	} else if len(dst) < n {
+	} else if cap(dst) < n {
 		dst = make([]byte, n)
+	} else {
+		dst = dst[:n]
 	}
 
 	// The block starts with the varint-encoded length of the decompressed bytes.
